@@ -1,0 +1,124 @@
+@startuml
+skinparam linetype ortho
+skinparam roundcorner 10
+skinparam entity {
+  BackgroundColor LightBlue
+  BorderColor Blue
+}
+
+' --- Entities Definition ---
+entity "Employee" {
+  ID : int <<PK>>
+  Fname : string
+  Lname : string
+  Position : string
+  Location: string
+}
+
+entity "Warehouse" {
+  ID : int <<PK>>
+  City: string
+  Address: string
+  Phone: int
+  Mngr_ID : int
+  Mngr_Name : string
+  Storage_Capacity : int
+  Drone_Capacity : int
+}
+
+entity "Manager" {
+  ID : int <<PK>>
+  Fname : string
+  Lname : string
+  HW_ID: int
+}
+
+entity "Customer" {
+  ID : int <<PK>>
+  Fname : string
+  Lname : string
+  Addr_Street : string
+  Addr_City : string
+  Addr_Zip : string
+  Status : string
+  Start_Date : date
+  End_Date : date
+}
+
+entity "Rental" {
+  RentalNum : int <<PK>>
+  Est_Arrival_Date : date
+  Actual_Arrival_Date : date
+  Due_Date: date
+  Fee: float
+}
+
+entity "Customer_Feedback"{
+  RentalNum : int <<PK>>
+  Feedback : text
+  Rating : int
+  Date : date
+}
+
+
+entity "Order" {
+  OrderNum: int <<PK>>
+  Est_Arrival_Date : date
+  Actual_Arrival_Date : date
+  Cost: float
+}
+
+
+
+' --- Generalization/Specialization ---
+entity "Inventory" {
+  SerialNum : string <<PK>>
+  Status : string
+  Model : string
+}
+
+entity "Drone" {
+  SerialNum : string <<PK>>
+  Status : string
+  Max_Speed: float
+  Weight_Capacity : float
+  Distance_Remaining : float
+}
+
+entity "Equipment" {
+  Description : text <<PK>>
+  Type : string
+  Weight : float
+  Dimensions : string
+}
+
+entity "Manufacturer" {
+  ID : int <<PK>>
+  Name : string
+  Location : string
+}
+
+
+' --- Relationships Definition ---
+
+Employee "M" -- "1" Warehouse : works at
+Manager "1" -- "1" Warehouse: manages
+
+Warehouse "1" -- "M" Inventory : stores
+Equipment "1" -- "1" Manufacturer : produced by
+
+Customer "1" -- "M" Customer_Feedback : gives
+Customer "1" -- "M" Rental : places
+Drone "1" -- "M" Rental : delivers
+
+Rental "1" -- "1" Customer_Feedback : has
+Rental "1" -- "M" Equipment : contains
+Rental "1" -- "M" Drone : uses
+
+Manager "1" -- "M" Order: places
+
+' --- Generalization / Specialization ---
+Inventory <|-- Drone
+Inventory <|-- Equipment
+
+@enduml
